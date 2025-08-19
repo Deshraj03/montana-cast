@@ -1,0 +1,393 @@
+@use "../global" as *;
+
+.footer {
+    background-color: #0f0c07;
+    color: $white;
+    font-family: "Inter", sans-serif;
+    padding: 0;
+
+    .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin: 0 auto;
+        gap: 40px;
+        padding: 0 40px;
+        width: 100%;
+        @include desktop-max {
+            align-items: flex-start;
+        }
+        @include tablet {
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 0 30px;
+        }
+        @include mobile {
+            flex-direction: column-reverse;
+             padding: 0 20px;
+        }
+        .footer-item {
+            display: flex;
+            width: 75%;
+            margin: 0px;
+            padding: 0 0 0 40px;
+            gap: 40px;
+            border-left: 1px solid rgb(255 255 255 / 30%);
+            @include tablet {
+                padding: 0;
+                border: 0;
+                width: 100%;
+            }
+            @include mobile {
+                flex-direction: column;
+                border: 0;
+                width: 100%;
+                padding: 0;
+                gap: 20px;
+                width: 100%;
+            }
+            .footer-links {
+                width: 25%;
+                @include mobile {
+                    width: 100%;
+                    border-bottom: 1px solid rgb(251 249 245 / 30%);
+                    padding: 0 0 20px 0;
+                }
+                h3 {
+                    position: relative;
+                    font-family: $font-main;
+                    font-size: 15px;
+                    font-weight: bold;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: normal;
+                    letter-spacing: 2px;
+                    color: $white;
+                    margin-bottom: 1rem;
+                    text-transform: uppercase;
+                    margin: 0 0 12px;
+                    padding: 0;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 100%;
+                    @include mobile {
+                        margin: 0;
+                    }
+                    svg {
+                        transform: rotate(90deg);
+                        display: none;
+                        path {
+                            stroke: $red;
+                        }
+                        @include mobile {
+                            display: block;
+                        }
+                    }
+                    &.active svg path {
+                        stroke: $white;
+                    }
+                }
+
+                ul {
+                    list-style: none;
+                    padding: 0;
+                    overflow: hidden;
+                    max-height: none;
+                    transition: max-height 0.3s ease;
+                    @include mobile {
+                        max-height: 0;
+                    }
+                    li {
+                        margin: 0 0 14px 0;
+                        @include mobile {
+                            margin: 0 0 10px 0;
+                        }
+                        &:first-child {
+                            margin-top: 12px;
+                        }
+                        &:last-child {
+                            margin: 0;
+                        }
+                    }
+
+                    a {
+                        color: $white;
+                        transition: color 0.3s ease;
+                        font-size: 14px;
+                        font-weight: 500;
+                        font-stretch: normal;
+                        font-style: normal;
+                        line-height: normal;
+                        letter-spacing: normal;
+                        font-family: $font-main;
+                        opacity: 0.5;
+
+                        &:hover {
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+        .footer-logo {
+            width: 20%;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+            @include tablet {
+                width: 100%;
+            }
+            @include mobile {
+                width: 100%;
+            }
+            img {
+                max-width: 371px;
+                width: 100%;
+                @include desktop-max {
+                    max-width: 288px;
+                }
+            }
+        }
+    }
+
+    .newsletter {
+        width: 50%;
+        margin: 0 60px 0 0;
+        @include mobile {
+            width: 100%;
+            margin: 0;
+        }
+
+        h2 {
+            color: $white;
+            font-size: 15px;
+            font-weight: bold;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: normal;
+            letter-spacing: 2px;
+            font-family: $font-main;
+            margin: 0 0 5px;
+        }
+
+        h3 {
+            color: $white;
+            font-size: 30px;
+            font-weight: normal;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: normal;
+            letter-spacing: normal;
+            font-family: $font-secondary;
+            margin: 0 0 20px;
+            padding: 0;
+        }
+        p {
+            color: $white;
+            font-size: 12px;
+            font-weight: normal;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: normal;
+            letter-spacing: normal;
+            font-family: $font-main;
+            margin: 0 0 0px;
+            opacity: 0.5;
+            a {
+                color: $white;
+                font-size: 12px;
+                font-weight: normal;
+                font-stretch: normal;
+                font-style: normal;
+                line-height: normal;
+                letter-spacing: normal;
+                font-family: $font-main;
+                margin: 0 0 0px;
+                text-decoration: underline;
+                &:hover {
+                    color: $red;
+                }
+            }
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+            position: relative;
+            .email-input {
+                font-size: 14px;
+                font-weight: 400;
+                font-stretch: normal;
+                font-style: normal;
+                line-height: normal;
+                background-color: transparent;
+                border: none;
+                border-bottom: 1px solid #ebe5cf;
+                color: $white;
+                padding: 14px 100px 14px 0;
+                width: 100%;
+                font-family: $font-main;
+                color: $white;
+                &:focus {
+                    outline: none;
+                    color: $white;
+                    border-bottom-color: $red;
+                }
+            }
+
+            .submit-button {
+                font-family: $font-main;
+                font-size: 14px;
+                font-weight: bold;
+                font-stretch: normal;
+                font-style: normal;
+                line-height: normal;
+                letter-spacing: 2px;
+                text-align: center;
+                background-color: transparent;
+                border: none;
+                color: $white;
+                cursor: pointer;
+                padding: 0;
+                text-transform: uppercase;
+                position: absolute;
+                right: 0;
+                top: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                svg {
+                    width: 25px;
+                    height: 20px;
+                }
+                &:hover {
+                    color: $red;
+                    svg path {
+                        stroke: $red;
+                    }
+                }
+            }
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: flex-start;
+            gap: 1rem;
+            margin: 40px 0 20px;
+
+            a {
+                color: $white;
+                transition: color 0.3s ease;
+                font-size: 14px;
+                font-weight: 600;
+                font-stretch: normal;
+                font-style: normal;
+                line-height: normal;
+                letter-spacing: normal;
+                opacity: 0.5;
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    .footer-bottom {
+        margin: 20px 0 0 0;
+        padding: 10px 0;
+        background-color: #231f20;
+        position: relative;
+
+        button.scrollup {
+            border: 0;
+            background: none;
+            padding: 0;
+            position: absolute;
+            right: 20px;
+            top: -60px;
+            display: none;
+            @include mobile {
+                display: inline-block;
+            }
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            text-align: center;
+            padding: 0 40px;
+            @include tablet{
+                padding: 0 30px;
+            }
+            @include mobile {
+                padding: 0 20px;
+                justify-content: center;
+                gap: 10px;
+            }
+        }
+        ul {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 0px;
+            padding: 0;
+            gap: 10px;
+            li {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding-left: 10px;
+                position: relative;
+                &:nth-child(1) {
+                    border: 0;
+                    padding: 0;
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        right: -10px;
+                        width: 1px;
+                        height: 100%;
+                        background-color: $white;
+                        opacity: 0.5;
+                    }
+                }
+            }
+        }
+        p {
+            font-size: 12px;
+            font-weight: normal;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: normal;
+            letter-spacing: normal;
+            text-align: center;
+            font-family: $font-main;
+            color: $white;
+            opacity: 0.5;
+            margin: 0;
+        }
+        a {
+            font-size: 12px;
+            font-weight: normal;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: 12px;
+            letter-spacing: normal;
+            text-align: center;
+            font-family: $font-main;
+            color: $white;
+            transition: color 0.3s ease;
+            opacity: 0.5;
+            &:hover {
+                color: $white;
+                opacity: 1;
+            }
+        }
+    }
+}

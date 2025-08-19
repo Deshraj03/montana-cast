@@ -1,0 +1,128 @@
+@use "../global" as *;
+
+.collection-grid {
+    width: 100%;
+    padding: 0 10px 0;
+    margin: 30px 0 0;
+    box-sizing: border-box;
+    ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+        box-sizing: border-box;
+        li {
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            width: calc(25% - 10px);
+            &:nth-child(5),
+            &:nth-child(1) {
+                width: 50%;
+                @include mobile {
+                    width: 100%;
+                }
+            }
+            @include mobile {
+                width: 100%;
+            }
+            img {
+                display: block;
+                transition: transform 0.3s ease;
+                position: absolute;
+                -o-object-fit: cover;
+                object-fit: cover;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                appearance: none;
+                -moz-appearance: none;
+                -webkit-appearance: none;
+            }
+
+            .overlay {
+                position: relative;
+                bottom: 0;
+                left: 0;
+                color: $white;
+                background: linear-gradient(to right, rgba(35, 31, 32, 0.5) 0%, rgba(35, 31, 32, 0) 100%);
+                width: 100%;
+                height: 25vw;
+                display: flex;
+                align-items: flex-start;
+                justify-content: flex-end;
+                flex-direction: column;
+                padding: 40px;
+                transition: all 0.5s ease;
+
+                @include tablet {
+                    height: 25vh;
+                    padding: 20px;
+                }
+                @include mobile {
+                    height: 50vh;
+                    padding: 20px;
+                }
+
+                a {
+                    display: block;
+                    letter-spacing: 1px;
+                    margin-bottom: 5px;
+                    color: $white;
+                    border-bottom: 1px solid $red;
+                    padding: 0 40px;
+                    line-height: 30px;
+                    transition: all 0.3s ease;
+                    font-size: 15px;
+                    font-weight: bold;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: 30px;
+                    letter-spacing: 2px;
+                    text-align: center;
+                    font-family: $font-main;
+                    &:hover {
+                        color: #ffffff;
+                        background-color: #b32226;
+                        border-bottom-color: #b32226;
+                        outline: 1px solid #ffffff;
+                        outline-offset: 5px;
+                    }
+                    @include tablet {
+                        font-size: 12px;
+                        padding: 0 20px;
+                    }
+                }
+
+                h3 {
+                    margin: 0;
+                    font-size: 30px;
+                    font-weight: normal;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: normal;
+                    letter-spacing: normal;
+                    font-family: $font-secondary;
+                    color: $white;
+                    @include tablet {
+                        font-size: 15px;
+                    }
+                    @include mobile {
+                        font-size: 20px;
+                    }
+                }
+            }
+
+            &:hover img {
+                transform: scale(1.05);
+            }
+        }
+        @include mobile {
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        }
+    }
+}

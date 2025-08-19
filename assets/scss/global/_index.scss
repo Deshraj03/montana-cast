@@ -1,0 +1,27 @@
+$red: #b32226; 
+$white: #ffffff;
+$black: rgb(35, 31, 32); 
+$font-main: "Open Sans", sans-serif;
+$font-secondary: "Lora", serif; 
+
+@mixin mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+@mixin tablet {
+  @media (min-width: 768px) and (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin desktop-max {
+  @media (max-width: 1440px) {
+    @content;
+  }
+}
+@mixin bigscreen {
+  @media (min-width: 1440px) {
+    @content;
+  }
+}

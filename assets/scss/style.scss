@@ -1,0 +1,189 @@
+// scss/styles.scss
+@use "./global" as *;
+
+@use "sections/announcement";
+@use "sections/header";
+@use "sections/banner";
+@use "sections/hero-section";
+@use "sections/product-slider";
+@use "sections/collection-grid";
+@use "sections/testimonial";
+@use "sections/instagram-section";
+@use "sections/footer";
+
+@font-face {
+    font-family: "Open Sans";
+    src:
+        url("../fonts/OpenSans-Regular.woff2") format("woff2"),
+        url("../fonts/OpenSans-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src:
+        url("../fonts/OpenSans-Bold.woff2") format("woff2"),
+        url("../fonts/OpenSans-Bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lora";
+    src:
+        url("../fonts/Lora-Regular.woff2") format("woff2"),
+        url("../fonts/Lora-Regular.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lora";
+    src:
+        url("../fonts/Lora-Medium.woff2") format("woff2"),
+        url("../fonts/Lora-Medium.woff") format("woff");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lora";
+    src:
+        url("../fonts/Lora-Bold.woff2") format("woff2"),
+        url("../fonts/Lora-Bold.woff") format("woff");
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+    font-family: $font-main;
+    color: $black;
+    background: $white;
+    margin: 0;
+    padding: 0;
+    background-image: url(../images/background.jpg);
+    background-position: top center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1440px;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+.container-fluid {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+    @include mobile {
+        padding: 0 10px;
+    }
+}
+
+ul {
+    list-style: none;
+    margin: 0px;
+    padding: 0px;
+}
+img {
+    max-width: 100%;
+}
+a {
+    text-decoration: none;
+    transition: all 0.5s ease;
+}
+a:hover {
+    color: $black;
+}
+a.btn {
+    background-color: $red;
+    color: $white;
+    border: 0px solid $white;
+    padding: 10px 55.5px;
+    font-size: 15px;
+    font-weight: bold;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: 2px;
+    text-align: center;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-flex;
+    outline: 1px solid $white;
+    outline-offset: 5px;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    @include mobile {
+        outline: 1px solid rgb(235, 229, 207);
+    }
+    &:hover {
+        background: none;
+        color: $red;
+        outline-color: $red;
+        span {
+            width: auto;
+        }
+    }
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background-color: $white;
+        transition: left 0.3s ease;
+        z-index: -1;
+    }
+    &:hover::before {
+        left: 0;
+    }
+}
+.text-center {
+    text-align: center;
+}
+.hidden {
+    display: none;
+}
+
+.divider {
+    width: 100%;
+    margin: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    text-align: center;
+    svg {
+        margin: 0;
+        padding: 0;
+        display: inline-block;
+    }
+}
+@include mobile {
+    .hide-m {
+        display: none;
+    }
+}

@@ -1,0 +1,231 @@
+@use "../global" as *;
+
+.product-slider {
+    position: relative;
+    margin: -240px 0 0;
+    padding: 0;
+    width: 100%;
+    z-index: 1;
+    @include tablet {
+        margin: -140px 0 0;
+    }
+    @include mobile {
+        margin: -70px 0 0;
+    }
+    .product-slider-conainer {
+        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+        background: $white;
+
+        .product-card {
+            display: flex;
+            gap: 0;
+            padding: 40px;
+            align-items: stretch;
+            @include tablet {
+                padding: 30px;
+            }
+            @include mobile {
+                padding: 20px;
+                flex-direction: column;
+            }
+            .product-image {
+                position: relative;
+                flex: 1;
+                text-align: center;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                img {
+                    max-width: 100%;
+                    height: auto;
+                    display: block;
+                    margin: 0 auto;
+                }
+
+                .new-badge {
+                    position: absolute;
+                    top: 10px;
+                    left: 10px;
+                    padding: 0px;
+                    border-radius: 50%;
+                    svg {
+                        display: block;
+                        margin: 0;
+                    }
+                }
+            }
+
+            .product-details {
+                flex: 1;
+                background-image: linear-gradient(to bottom, rgb(251, 249, 245), rgb(251, 249, 245));
+                padding: 80px;
+                @include tablet {
+                    padding: 30px;
+                }
+                @include mobile {
+                    padding: 20px;
+                }
+
+                h2 {
+                    margin: 0 0 10px;
+                    font-size: 40px;
+                    font-weight: normal;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: 1;
+                    letter-spacing: normal;
+                    font-family: $font-secondary;
+                    color: $black;
+                    @include mobile {
+                        font-size: 25px;
+                        line-height: 1.2;
+                    }
+                    @include tablet {
+                        font-size: 25px;
+                    }
+                }
+
+                .price {
+                    margin: 0 0 20px;
+                    padding: 0px;
+                    font-size: 16px;
+                    font-weight: bold;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: 1.5;
+                    letter-spacing: normal;
+                    font-family: $font-secondary;
+                    color: $black;
+                }
+
+                .reviews {
+                    margin: 0 0 10px;
+                    padding: 0px;
+                    font-size: 12px;
+                    font-weight: 600;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: normal;
+                    letter-spacing: normal;
+                    font-family: $font-main;
+                    color: $black;
+                    @include mobile {
+                        margin: 0 0 15px;
+                    }
+                }
+
+                .description {
+                    font-size: 14px;
+                    font-weight: 600;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: 1.71;
+                    letter-spacing: normal;
+                    font-family: $font-main;
+                    color: $black;
+                    margin: 0 0 20px;
+                    padding: 0;
+                    @include mobile {
+                        display: none;
+                    }
+                }
+
+                .shop-btn {
+                    font-size: 15px;
+                    font-weight: bold;
+                    font-stretch: normal;
+                    font-style: normal;
+                    line-height: normal;
+                    letter-spacing: 2px;
+                    text-align: center;
+                    background: $red;
+                    color: $white;
+                    padding: 12px 27px;
+                    border: 1px solid transparent;
+                    cursor: pointer;
+                    margin: 0 0 30px;
+                    transition: background 0.3s;
+                    font-family: $font-main;
+                    @include mobile {
+                        margin: 0 0 15px;
+                    }
+                    &:hover {
+                        background: none;
+                        color: $red;
+                        border: solid 1px rgb(235, 229, 207);
+                    }
+                }
+
+                .features {
+                    list-style: none;
+                    list-style-position: inside;
+                    padding: 0;
+
+                    li {
+                        border-top: 1px solid #ebe5cf;
+                        position: relative;
+                        font-size: 12px;
+                        font-weight: 600;
+                        font-stretch: normal;
+                        font-style: normal;
+                        line-height: normal;
+                        letter-spacing: 2px;
+                        color: $black;
+                        font-family: $font-main;
+                        padding: 10px 0 10px 28px;
+
+                        &::before {
+                            width: 8px;
+                            height: 8px;
+                            background: #ebe5cf;
+                            position: absolute;
+                            left: 0;
+                            top: 15px;
+                            display: inline-block;
+                            content: "";
+                            border-radius: 50%;
+                        }
+                        &:last-child {
+                            border-bottom: 1px solid #ebe5cf;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .custom-arrow {
+        -ms-flex-align: center;
+        align-items: center;
+        background: #ccc;
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+        display: -ms-flexbox;
+        display: flex;
+        height: 2em;
+        -ms-flex-pack: center;
+        justify-content: center;
+        padding: 0;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 2em;
+        z-index: 1;
+        svg {
+            margin: 0;
+            padding: 0;
+        }
+        @include mobile {
+            top: 20%;
+        }
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+    .prev {
+        left: -10px;
+    }
+    .next {
+        right: -10px;
+    }
+}
